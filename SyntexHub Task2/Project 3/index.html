@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Popup Window</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="open-btn" onclick="openModal()">Open Modal</button>
+
+<div class="overlay" id="overlay">
+    <div class="modal">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <h2>Get in Touch</h2>
+        <p>Please enter your email to stay connected.</p>
+
+        <form>
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const overlay = document.getElementById("overlay");
+
+    function openModal() {
+        overlay.classList.add("active");
+    }
+
+    function closeModal() {
+        overlay.classList.remove("active");
+    }
+
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
